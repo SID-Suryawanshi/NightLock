@@ -8,17 +8,18 @@ import com.example.nightlock.utils.AppWhitelist
 import com.example.nightlock.utils.TimeManager
 
 
+
 class AppBlockService : AccessibilityService() {
 
+
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
-
-
 
         if (event == null) return
 
         if (event.eventType != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) return
 
         val packageName = event.packageName?.toString() ?: return
+
 
         // Ignore launcher (home screen)
         if (isLauncher(packageName) || packageName == "com.android.systemui") {
