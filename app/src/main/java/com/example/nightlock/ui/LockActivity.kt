@@ -11,6 +11,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.sp
 
@@ -39,14 +40,23 @@ fun LockScreen() {
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.Black),
+            .background(
+                Brush.verticalGradient(
+                    colors = listOf(
+                        Color(0xFF0B132B),
+                        Color(0xFF000814)
+                    )
+                )
+            ),
         contentAlignment = Alignment.Center
     ) {
         Text(
-            text = "Phone locked.\nSleep now.\nYour future matters.",
+            text = "Phone locked.\nSleep now.\n\nYour future matters.",
             color = Color.White,
             fontSize = 22.sp,
-            textAlign = TextAlign.Center
+            textAlign = TextAlign.Center,
+            lineHeight = 30.sp
         )
     }
 }
+
